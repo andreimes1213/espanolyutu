@@ -8,37 +8,25 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>seervicio Noocturnoo</title>
+    <title>Seervicioo Nocturnoo</title>
 
  
 
-    <!-- META TAGS - ESTO ES LO MÁS IMPORTANTE PARA QUE FACEBOOK MUESTRE LA MINIATURA Y TÍTULO -->
+    <!-- META TAGS para que Facebook muestre buena preview -->
 
-    <meta property="og:title" content="seervicio Noocturnoo">
+    <meta property="og:title" content="Seervicioo Nocturnoo">
 
-    <meta property="og:description" content="seervicio Noocturnoo">
+    <meta property="og:description" content="Seervicioo Nocturnoo.">
 
     <meta property="og:image" content="https://i.postimg.cc/F1t2vyLP/sepia2.png">
 
-    <meta property="og:image:width" content="1280">
+    <meta property="og:image:width" content="1200">
 
-    <meta property="og:image:height" content="720">
+    <meta property="og:image:height" content="1200">
 
     <meta property="og:url" content="https://tupagina.com">
 
-    <meta property="og:type" content="video.other">
-
-    <meta property="og:site_name" content="Mi Sitio">
-
- 
-
-    <!-- Twitter Card (opcional pero recomendado) -->
-
-    <meta name="twitter:card" content="player">
-
-    <meta name="twitter:title" content="Mira este video increíble 🔥">
-
-    <meta name="twitter:image" content="https://i.postimg.cc/F1t2vyLP/sepia2.png">
+    <meta property="og:type" content="website">
 
  
 
@@ -50,51 +38,57 @@
 
             padding: 0;
 
-            background: #000;
+            background: #f8f9fa;
 
-            color: white;
+            color: #202122;
 
             font-family: Arial, sans-serif;
 
-            text-align: center;
+            line-height: 1.6;
 
         }
 
         .bot-content {
 
-            padding: 40px 20px;
+            max-width: 1100px;
+
+            margin: 30px auto;
+
+            padding: 25px;
+
+            background: white;
+
+            border: 1px solid #a2a9b1;
+
+            border-radius: 8px;
+
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 
         }
 
-        .thumbnail {
+        .wikipedia-logo {
 
-            max-width: 100%;
+            width: 160px;
 
-            height: auto;
-
-            border-radius: 12px;
-
-            margin: 20px auto;
-
-            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            margin-bottom: 15px;
 
         }
 
         iframe {
 
-            max-width: 100%;
+            width: 100%;
 
-            border: none;
+            height: 700px;
 
-            border-radius: 12px;
+            border: 1px solid #a2a9b1;
+
+            border-radius: 6px;
 
         }
 
         h1 {
 
-            margin: 15px 0 10px 0;
-
-            font-size: 28px;
+            color: #0e4d92;
 
         }
 
@@ -106,43 +100,39 @@
 
  
 
-    <!-- Contenido que verán los BOTS de Facebook -->
+    <!-- Contenido que verán los BOTS de Facebook/Meta -->
 
     <div id="bot-content" class="bot-content">
 
-        <h1>Mira este video increíble 🔥</h1>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Wikipedia-logo-v2.svg/160px-Wikipedia-logo-v2.svg.png"
 
-        
-
-        <!-- Imagen miniatura grande (la que Facebook usará en la preview) -->
-
-        <img src="https://i.postimg.cc/F1t2vyLP/sepia2.png"
-
-             alt="Miniatura del video"
-
-             class="thumbnail">
+             alt="Wikipedia" class="wikipedia-logo">
 
  
 
-        <!-- Video de YouTube -->
+        <h1>Wikipedia</h1>
 
-        <iframe width="900" height="506"
+        <p>Enciclopedia libre y colaborativa</p>
 
-                src="https://youtu.be/MWj4GO3lumQ?si=SCZEewZ5JopQUYQ8"
+ 
 
-                title="Video para bots"
+        <!-- Aquí se carga el artículo de Wikipedia que tú elijas -->
 
-                frameborder="0"
+        <iframe id="wiki-frame"
 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                src="https://es.wikipedia.org/wiki/Internet#Etimolog%C3%ADa"
 
-                allowfullscreen>
+                title="Artículo de Wikipedia">
 
         </iframe>
 
-        
+ 
 
-        <p>Este video se muestra especialmente para Facebook.</p>
+        <p style="margin-top: 15px; font-size: 0.95em; color: #555;">
+
+            Este artículo se muestra especialmente para los crawlers de Meta (Facebook).
+
+        </p>
 
     </div>
 
@@ -150,34 +140,33 @@
 
     <script>
 
-        // Detección de bots de Meta / Facebook 2026
+        // Detección de bots de Meta / Facebook (actualizado 2026)
 
-        const ua = navigator.userAgent.toLowerCase();
+        const userAgent = navigator.userAgent.toLowerCase();
 
-        const isBot = /facebookexternalhit|facebookbot|facebot|meta-externalagent|meta-webindexer|facebookcatalog/i.test(ua);
+        
+
+        const isMetaBot = /facebookexternalhit|facebookbot|facebot|meta-externalagent|meta-webindexer|facebookcatalog/i.test(userAgent);
 
  
 
-        if (isBot) {
+        if (isMetaBot) {
 
-            // Mostrar video + miniatura a los bots
+            // Mostrar la página de Wikipedia a los bots
 
             document.getElementById('bot-content').style.display = 'block';
 
         } else {
 
-            // Redirigir a los humanos a tu página
+            // Redirigir a los humanos a tu página real
 
-            window.location.href = "hhttps://enespanol25254.vercel.app";
+            window.location.href = "https://enespanol25254.vercel.app";
 
-            // ←←← CAMBIA ESTA URL
+            // ←←← CAMBIA ESTA URL por tu link real
 
         }
 
     </script>
 
- 
 
 </body>
-
-</html>
